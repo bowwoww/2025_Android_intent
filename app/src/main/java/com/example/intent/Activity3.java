@@ -2,8 +2,10 @@ package com.example.intent;
 
 import android.app.SearchManager;
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -18,6 +20,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class Activity3 extends AppCompatActivity {
 
     private ActivityResultLauncher<Intent> result1;
+   public MediaPlayer media;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,5 +85,41 @@ public class Activity3 extends AppCompatActivity {
             result1.launch(intent);
 
         });
+        Button btn03 = findViewById(R.id.btn03);
+
+        media = MediaPlayer.create(Activity3.this,R.raw.piano01);
+
+        btn03.setOnClickListener((v) ->{
+            if(media == null) {
+                Log.d("media_Activity","load media fail");
+                return;
+            }
+
+            try{
+                if(media.isPlaying()){
+                    media.pause();
+                    btn03.setText("Play");
+                }else{
+                    media.start();
+                    btn03.setText("Pause");
+                }
+            }catch (Exception e){
+                Log.d("media_Activity","play media fail");
+            }
+
+        });
+
+    }
+
+    @Override
+    protected void onDestroy(){
+        super.onDestroy();
+
+        if(media.isPlaying()){media.stop();}
+
+        media.release();
+        media = null;
+        Log.d("media_Activity","clear media");
+
     }
 }

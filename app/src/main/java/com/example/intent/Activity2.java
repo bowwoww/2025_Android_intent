@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 
+import android.util.Log;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -60,5 +61,31 @@ public class Activity2 extends AppCompatActivity {
             intent.putExtra("key", 2);
             result1.launch(intent);
         });
+
     }
+    private static final String Tag = "Activity2";
+
+    @Override
+    protected void onPause() {
+
+        super.onPause();
+        Log.d(Tag, "onPause Trigger");
+
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(Tag, "onResume Trigger");
+    }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(Tag, "onStart Trigger");
+    }
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d(Tag, "onRestart Trigger");
+    }
+
 }
